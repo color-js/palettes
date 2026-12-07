@@ -28,6 +28,8 @@ function update (source) {
 		.map(([id, meta]) => `${(meta.name ?? id)[0]}: ${spaceId}.${id}`)
 		.join(", ");
 
+	// Re-read the URL, since other scripts on the page write params too
+	let params = new URL(location.href).searchParams;
 	params.set("space", spaceId);
 	history.pushState(null, "", `?${params}${location.hash}`);
 
