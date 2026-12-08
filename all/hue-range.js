@@ -169,8 +169,6 @@ function applyFilters () {
 
 	matchCount.textContent = `${matches} of ${rows.length} scales`;
 
-	// Re-read the URL, since other scripts on the page write params too
-	let params = new URL(location.href).searchParams;
 	params.set("hc", Math.round(center));
 	params.set("he", extent);
 	history.replaceState(null, "", `?${params}${location.hash}`);
@@ -210,7 +208,6 @@ function updateSpace (source) {
 	axisForm.reset();
 	updateAxisControls();
 
-	let params = new URL(location.href).searchParams;
 	params.set("space", spaceId);
 	history.replaceState(null, "", `?${params}${location.hash}`);
 
@@ -322,5 +319,5 @@ if (pickers[0]) {
 	updateSpace(pickers[0]);
 }
 
-updateAxisLabels();
+updateAxisControls();
 applyFilters();

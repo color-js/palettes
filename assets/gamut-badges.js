@@ -1,9 +1,10 @@
-// Which gamut badges the color scales show: "p3" (anything outside sRGB, the
-// default), "gt-p3" (only colors outside P3) or "none".
+// Which gamut badges color scales and charts show: "p3" (anything outside sRGB,
+// the default), "gt-p3" (only colors outside P3) or "none".
+// This is a site-wide preference, so it is remembered across pages.
 // The actual hiding is done in CSS, off the root's `data-gamut-badges`.
 
 const DEFAULT = "p3";
-const PARAM = "badges";
+const KEY = "gamut-badges";
 
 let selects = [...document.querySelectorAll(".gamut-badges select")];
 
@@ -21,21 +22,17 @@ function apply (value) {
 	return value;
 }
 
-apply(new URL(location.href).searchParams.get(PARAM) ?? DEFAULT);
+apply(localStorage.getItem(KEY) ?? DEFAULT);
 
 for (let select of selects) {
 	select.addEventListener("change", () => {
-		let value = apply(select.value);
-
-		// Re-read the URL, since other scripts on the page write params too
-		let params = new URL(location.href).searchParams;
-		if (value === DEFAULT) {
-			params.delete(PARAM);
-		}
-		else {
-			params.set(PARAM, value);
-		}
-
-		history.replaceState(null, "", `?${params}${location.hash}`);
+		localStorage.setItem(KEY, apply(select.value));
 	});
 }
+
+// Keep other open tabs in sync
+window.addEventListener("storage", evt => {
+	if (evt.key === KEY) {
+		apply(evt.newValue ?? DEFAULT);
+	}
+});
