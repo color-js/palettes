@@ -101,6 +101,27 @@ h2 space-picker {
 	}
 }
 
+.gamut-badges {
+	display: flex;
+	align-items: center;
+	justify-content: end;
+	gap: .5em;
+
+	select {
+		font: inherit;
+	}
+}
+
+/* Gamut badges: sRGB colors never get one; optionally also drop P3 ones, or all */
+:root[data-gamut-badges="gt-p3"] color-scale::part(gamut) {
+	/* Level 0 is sRGB, 1 is P3 */
+	opacity: clamp(0, var(--gamut-level) - 1, 1);
+}
+
+:root[data-gamut-badges="none"] color-scale::part(gamut) {
+	display: none;
+}
+
 color-chart + color-chart {
 	margin-top: 2em;
 }

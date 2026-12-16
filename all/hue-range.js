@@ -319,5 +319,5 @@ if (pickers[0]) {
 	updateSpace(pickers[0]);
 }
 
-updateAxisLabels();
+updateAxisControls();
 applyFilters();
