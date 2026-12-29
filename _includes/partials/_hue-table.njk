@@ -25,13 +25,13 @@
 				</td>
 				<td>
 					<span style="white-space: nowrap">
-					<strong>{{ info.hue.mean | number }}</strong>
+					<strong>{{ info.hue.mean | number({style: "angle"}) }}</strong>
 					{% set range = info.hue.mean - info.hue.min %}
 					±{{ range | number({maximumSignificantDigits: 2}) }}
 					</span>
-					<small>{{ info.hue.min | number }}
+					<small>{{ info.hue.min | number({style: "angle"}) }}
 						&ndash;
-						{{ info.hue.max | number }}</small>
+						{{ info.hue.max | number({style: "angle"}) }}</small>
 					<small>σ = {{ info.hue.stddev | number({maximumSignificantDigits: 2}) }}</small>
 				</td>
 			</tr>
