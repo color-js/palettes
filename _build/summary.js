@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import Color from "colorjs.io";
 import * as filters from "./filters.js";
+import { normalizeHueStats } from "./normalizeHueStats.js";
 
 function read_json (file) {
 	let contents = fs.readFileSync(file, "utf-8");
@@ -110,18 +111,19 @@ for (let hue in hues) {
 	let data = hues[hue];
 
 	for (let coord of ["hue", "chroma"]) {
-		let values = filters.normalizeAngle(data[coord]);
+		// Hue angles may be clustered just outside [0, 360) so nearby values stay together;
+		// chroma must not go through normalizeAngle.
+		let values = coord === "hue" ? filters.normalizeAngle(data[coord]) : data[coord];
 		let min = filters.min(values);
 		let max = filters.max(values);
-
-		data[coord] = {
+		let stats = {
 			min, max,
 			mid: (min + max) / 2,
 			mean: filters.mean(values),
 			median: filters.median(values),
 			stddev: filters.stddev(values),
-			// values,
 		};
+		data[coord] = coord === "hue" ? normalizeHueStats(stats) : stats;
 	}
 
 	data.palette_count = Object.keys(data.palettes).length;
